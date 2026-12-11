@@ -12,12 +12,8 @@
 <meta property="og:title" content="Certifications · Pravin Gadekar">
 <meta property="og:description" content="Thirteen current certifications across Google Cloud, Databricks, Microsoft and Anthropic, each with a link to verify it.">
 <meta property="og:image" content="https://pravingadekar.com/og-image.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Pravin Gadekar — Google Cloud architect. Name, tagline and the Beagle and Trellis projects above the badges of 13 current certifications from Anthropic, Google Cloud, Databricks and Microsoft.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
@@ -43,37 +39,69 @@
 .lg-used{background:var(--ochre-bright)}
 .lg-left{background:repeating-linear-gradient(-45deg,var(--ochre-line) 0 3px,#fff 3px 6px);border:1px solid var(--ochre-line)}
 .legend .lg-now{width:2px;height:13px;border-radius:1px;background:var(--ink)}
-.lg-axis{margin-left:auto}
 
-/* ---------- vendor tiles + cert cards ---------- */
-.certs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
-.cert{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"badge main" "track track" "foot foot";align-items:center;gap:12px 14px;padding:14px;background:#fff;border:1px solid var(--accent-line);border-radius:12px;transition:border-color .2s ease,box-shadow .2s ease,transform .2s var(--ease)}
-.cert:hover{border-color:var(--accent-bright);box-shadow:0 6px 16px rgba(24,28,38,.07);transform:translateY(-2px)}
-.cert-badge{grid-area:badge;width:76px;height:76px;padding:4px;border-radius:12px;background:var(--accent-soft);border:1px solid var(--accent-line);display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;overflow:hidden}
-.cert-badge img{width:100%;height:100%;min-height:0;object-fit:contain;display:block;transition:transform .3s var(--ease)}
-.cert:hover .cert-badge img{transform:scale(1.06) rotate(-3deg)}
-.cert-main{grid-area:main;display:flex;flex-direction:column;gap:6px;min-width:0}
-.cert-name{margin:0;font-size:15px;font-weight:600;letter-spacing:-.01em;line-height:1.25;color:var(--ink);text-wrap:pretty}
-.cert-dates{font:500 11.5px/1.2 var(--mono);color:var(--ink-soft)}
-.track{grid-area:track;position:relative;height:8px;border-radius:4px;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 1px),var(--line-strong) calc(10% - 1px) 10%),var(--bg);border:1px solid var(--line)}
+/* ---------- the ledger: one list on a shared 2019 → 2029 axis ---------- */
+.tile-ledger{padding:clamp(16px,2.4vw,26px);overflow:clip}
+.ledger{--cols:52px minmax(0,1fr) minmax(0,1.5fr) 92px;display:flex;flex-direction:column;gap:6px}
+.axisrow,.cl{display:grid;grid-template-columns:var(--cols);column-gap:16px;align-items:center}
+.axisrow{position:sticky;top:0;z-index:2;padding:10px 12px;margin:0 -2px;background:var(--surface);border-bottom:1px solid var(--line)}
+.axis-lab{grid-column:1/3;font:500 10.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-mute)}
+.axis{grid-column:3;display:grid;grid-template-columns:repeat(10,1fr);font:500 11px/1 var(--mono);color:var(--ink-mute);text-align:center}
+.grp{padding-top:14px}
+.grp-h{display:flex;flex-wrap:wrap;align-items:center;row-gap:4px;gap:9px;margin:0 0 6px;padding:0 12px;font-size:17px;font-weight:700;letter-spacing:-.015em;color:var(--ink)}
+.grp-h .kicker-dot{background:var(--accent-bright)}
+.grp-n{margin-left:4px;white-space:nowrap;font:500 11px/1 var(--mono);letter-spacing:.04em;color:var(--accent)}
+.grp-list{list-style:none;margin:0;padding:0}
+.cl{position:relative;padding:8px 12px;border-radius:10px;transition:background .2s ease}
+.cl + .cl{border-top:1px dashed var(--line)}
+.cl:hover{background:var(--bg)}
+.cl.is-key{background:var(--accent-soft);border-top-color:transparent;box-shadow:inset 3px 0 0 var(--accent-bright)}
+.cl.is-key + .cl{border-top-color:transparent}
+.cl-badge{width:52px;height:52px;padding:3px;border-radius:10px;background:#fff;border:1px solid var(--accent-line);display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;overflow:hidden}
+.cl-badge img{width:100%;height:100%;min-height:0;object-fit:contain;display:block;transition:transform .3s var(--ease)}
+.cl:hover .cl-badge img{transform:scale(1.06) rotate(-3deg)}
+.cl-main{display:flex;flex-direction:column;gap:4px;min-width:0}
+.cl-name{margin:0;font-size:15px;font-weight:500;letter-spacing:-.01em;line-height:1.25;color:var(--ink);text-wrap:pretty}
+.cl.is-key .cl-name{font-weight:700}
+.cl-dates{font:500 11.5px/1.3 var(--mono);color:var(--ink-soft)}
+.cl-left{color:var(--accent)}
+.track{position:relative;height:10px;border-radius:5px;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 1px),var(--line) calc(10% - 1px) 10%),var(--bg);border:1px solid var(--line)}
 .track i{position:absolute;top:-1px;bottom:-1px;display:block}
-.t-used{left:calc(var(--s) * 100%);width:calc((min(var(--n),var(--e)) - var(--s)) * 100%);background:var(--accent-bright);border-radius:4px 0 0 4px}
-.t-left{left:calc(max(var(--n),var(--s)) * 100%);width:calc(max(0,var(--e) - max(var(--n),var(--s))) * 100%);background:repeating-linear-gradient(-45deg,var(--accent-line) 0 3px,#fff 3px 6px);border:1px solid var(--accent-line);border-radius:0 4px 4px 0}
-.t-now{left:calc(var(--n) * 100% - 1px);width:2px;top:-4px!important;bottom:-4px!important;border-radius:1px;background:var(--ink)}
-.cert-foot{grid-area:foot;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.cert-left{font:500 11px/1 var(--mono);color:var(--accent)}
-.verify{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--accent-line);background:var(--accent-soft);color:var(--accent);font:500 11px/1 var(--mono);white-space:nowrap;transition:background-color .15s ease,border-color .15s ease,color .15s ease}
+.t-used{left:calc(var(--s) * 100%);width:calc((min(var(--n),var(--e)) - var(--s)) * 100%);background:var(--accent-bright);border-radius:5px 0 0 5px}
+.t-left{left:calc(max(var(--n),var(--s)) * 100%);width:calc(max(0,var(--e) - max(var(--n),var(--s))) * 100%);background:repeating-linear-gradient(-45deg,var(--accent-line) 0 3px,#fff 3px 6px);border:1px solid var(--accent-line);border-radius:0 5px 5px 0}
+.t-now{left:calc(var(--n) * 100% - 1px);width:2px;top:-5px!important;bottom:-5px!important;border-radius:1px;background:var(--ink)}
+.verify{justify-self:end;display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--accent-line);background:var(--accent-soft);color:var(--accent);font:500 11px/1 var(--mono);white-space:nowrap;transition:background .2s ease,color .2s ease,border-color .2s ease}
 .verify svg{width:9px;height:9px}
 .verify:hover{background:var(--accent);border-color:var(--accent);color:#fff}
-.tile-expired{--accent:var(--ink-soft);--accent-bright:var(--ink-mute);--accent-soft:var(--bg);--accent-line:var(--line)}
-.tile-expired .cert-badge img{filter:grayscale(1);opacity:.7}
-.tile-expired .cert:hover .cert-badge img{filter:none;opacity:1}
-.tile-expired .cert-left{color:var(--ink-mute)}
+.cl.is-key .verify{background:#fff}
+.cl.is-key .verify:hover{background:var(--accent)}
+.lg-key{background:var(--ochre-soft);border:1px solid var(--ochre-line);box-shadow:inset 3px 0 0 var(--ochre-bright)}
+.grp-expired{--accent:var(--ink-soft);--accent-bright:var(--line-strong);--accent-soft:var(--bg);--accent-line:var(--line)}
+.grp-expired .cl-name,.grp-expired .cl-dates{color:var(--ink-mute)}
+.grp-expired .cl-left{color:var(--ink-mute)}
+.grp-expired .cl-badge img{filter:grayscale(1);opacity:.65}
+.grp-expired .cl:hover .cl-badge img{filter:none;opacity:1}
+.grp-expired .t-used{border-radius:5px}
 
+@media (max-width:860px){
+  .ledger{--cols:44px minmax(0,1fr) auto}
+  .axisrow{grid-template-columns:1fr;padding:10px 12px}
+  .axis-lab{display:none}
+  .axis{grid-column:1}
+  .axis span:nth-child(even){visibility:hidden}
+  .cl{grid-template-areas:"b m v" "t t t";row-gap:10px;padding:10px 12px 12px}
+  .cl-badge{grid-area:b;width:44px;height:44px}
+  .cl-main{grid-area:m}
+  .verify{grid-area:v}
+  .track{grid-area:t}
+}
 @media (max-width:740px){
   .sum-stats{grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
-  .lg-axis{margin-left:0}
-  .certs-grid{grid-template-columns:1fr}
+}
+@media (max-width:440px){
+  .verify{padding:0 10px}
+  .grp-n{flex-basis:100%;margin-left:17px}
+  .cl-name{font-size:14px}
 }
 </style>
 </head>
@@ -145,259 +173,185 @@
         <span><i class="lg-used"></i>Time served</span>
         <span><i class="lg-left"></i>Time left</span>
         <span><i class="lg-now"></i>Today</span>
-        <span class="lg-axis">Bars run 2019 → 2029, one tick per year</span>
+        <span><i class="lg-key"></i>Highlighted: latest flagship certifications</span>
       </div>
     </section>
   </div>
 
   <div class="row">
-    <section class="tile tile-vendor" data-accent="#d7603e" style="--accent:var(--terra);--accent-bright:var(--terra-bright);--accent-soft:var(--terra-soft);--accent-line:var(--terra-line);--i:1;--perim:2600;flex:1 1 100%;min-width:0" aria-labelledby="g1">
+    <section class="tile tile-ledger" data-accent="#e08a1e" style="--accent:var(--ochre);--accent-bright:var(--ochre-bright);--accent-soft:var(--ochre-soft);--accent-line:var(--ochre-line);--i:1;--perim:2600;flex:1 1 100%;min-width:0" aria-label="Certifications with earned and expiry dates">
       <svg class="tile-outline" aria-hidden="true"><rect x="0.6" y="0.6" width="100%" height="100%" rx="13.5"></rect></svg>
-      <div class="tile-head">
-        <h2 class="tile-kicker" id="g1"><span class="kicker-dot" aria-hidden="true"></span>Anthropic</h2>
-        <span class="tile-badge">2 current</span>
+      <div class="ledger">
+        <div class="axisrow" aria-hidden="true"><span class="axis-lab">Earned → expires</span><div class="axis"><span>2019</span><span>2020</span><span>2021</span><span>2022</span><span>2023</span><span>2024</span><span>2025</span><span>2026</span><span>2027</span><span>2028</span></div></div>
+      <div class="grp" style="--accent:var(--terra);--accent-bright:var(--terra-bright);--accent-soft:var(--terra-soft);--accent-line:var(--terra-line)">
+        <h2 class="grp-h"><span class="kicker-dot" aria-hidden="true"></span>Anthropic<span class="grp-n">2 current · verify on Credly</span></h2>
+        <ul class="grp-list">
+        <li class="cl">
+          <a class="cl-badge" href="https://www.credly.com/badges/6092f0c7-da6d-4c74-8b4b-8061099030a5" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/badges/claude.webp" alt="" width="64" height="64" loading="lazy"></a>
+          <div class="cl-main">
+            <h3 class="cl-name">Claude Certified Associate – Foundations</h3>
+            <p class="cl-dates">Oct 2026 → Oct 2027 · <span class="cl-left" data-exp="2027-10-07">9 months left</span></p>
+          </div>
+          <div class="track" style="--s:.7763;--e:.8763" aria-hidden="true"><i class="t-used"></i><i class="t-left"></i><i class="t-now"></i></div>
+          <a class="verify" href="https://www.credly.com/badges/6092f0c7-da6d-4c74-8b4b-8061099030a5" target="_blank" rel="noopener" aria-label="Verify Claude Certified Associate – Foundations on Credly">Verify <svg viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M2.5 7.5 L7.5 2.5 M3.5 2.5 H7.5 V6.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </li>
+        <li class="cl is-key">
+          <a class="cl-badge" href="https://www.credly.com/badges/6fce5983-9f3a-42da-af9e-a4545a0b8949" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/badges/cca-pro.webp" alt="" width="64" height="64" loading="lazy"></a>
+          <div class="cl-main">
+            <h3 class="cl-name">Claude Certified Architect – Professional</h3>
+            <p class="cl-dates">Nov 2026 → Nov 2027 · <span class="cl-left" data-exp="2027-11-12">11 months left</span></p>
+          </div>
+          <div class="track" style="--s:0.7862;--e:0.8861" aria-hidden="true"><i class="t-used"></i><i class="t-left"></i><i class="t-now"></i></div>
+          <a class="verify" href="https://www.credly.com/badges/6fce5983-9f3a-42da-af9e-a4545a0b8949" target="_blank" rel="noopener" aria-label="Verify Claude Certified Architect – Professional on Credly">Verify <svg viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M2.5 7.5 L7.5 2.5 M3.5 2.5 H7.5 V6.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </li>
+        </ul>
       </div>
-      <div class="certs-grid">
-          <div class="cert">
-            <a class="cert-badge" href="https://www.credly.com/badges/6092f0c7-da6d-4c74-8b4b-8061099030a5" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/badges/claude.webp" alt="" width="64" height="64" loading="lazy"></a>
-            <div class="cert-main">
-              <h3 class="cert-name">Claude Certified Associate – Foundations</h3>
-              <p class="cert-dates">Oct 2026 → Oct 2027</p>
-            </div>
-            <div class="track" style="--s:.7763;--e:.8763" aria-hidden="true"><i class="t-used"></i><i class="t-left"></i><i class="t-now"></i></div>
-            <div class="cert-foot">
-              <span class="cert-left" data-exp="2027-10-07">9 months left</span>
-              <a class="verify" href="https://www.credly.com/badges/6092f0c7-da6d-4c74-8b4b-8061099030a5" target="_blank" rel="noopener" aria-label="Verify Claude Certified Associate – Foundations on Credly">Verify on Credly <svg viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M2.5 7.5 L7.5 2.5 M3.5 2.5 H7.5 V6.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-            </div>
+      <div class="grp" style="--accent:var(--cobalt);--accent-bright:var(--cobalt-bright);--accent-soft:var(--cobalt-soft);--accent-line:var(--cobalt-line)">
+        <h2 class="grp-h"><span class="kicker-dot" aria-hidden="true"></span>Google Cloud<span class="grp-n">6 current · verify on Credly</span></h2>
+        <ul class="grp-list">
+        <li class="cl is-key">
+          <a class="cl-badge" href="https://www.credly.com/badges/46d8c1af-23d7-48ab-9a3f-7e0f08d6c488" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/badges/paa.webp" alt="" width="64" height="64" loading="lazy"></a>
+          <div class="cl-main">
+            <h3 class="cl-name">Professional Agentic Architect</h3>
+            <p class="cl-dates">Oct 2026 → Oct 2027 · <span class="cl-left" data-exp="2027-10-30">10 months left</span></p>
           </div>
-          <div class="cert">
-            <a class="cert-badge" href="https://www.credly.com/badges/6fce5983-9f3a-42da-af9e-a4545a0b8949" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/badges/cca-pro.webp" alt="" width="64" height="64" loading="lazy"></a>
-            <div class="cert-main">
-              <h3 class="cert-name">Claude Certified Architect – Professional</h3>
-              <p class="cert-dates">Nov 2026 → Nov 2027</p>
-            </div>
-            <div class="track" style="--s:0.7862;--e:0.8861" aria-hidden="true"><i class="t-used"></i><i class="t-left"></i><i class="t-now"></i></div>
-            <div class="cert-foot">
-              <span class="cert-left" data-exp="2027-11-12">11 months left</span>
-              <a class="verify" href="https://www.credly.com/badges/6fce5983-9f3a-42da-af9e-a4545a0b8949" target="_blank" rel="noopener" aria-label="Verify Claude Certified Architect – Professional on Credly">Verify on Credly <svg viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M2.5 7.5 L7.5 2.5 M3.5 2.5 H7.5 V6.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-            </div>
+          <div class="track" style="--s:.7826;--e:.8826" aria-hidden="true"><i class="t-used"></i><i class="t-left"></i><i class="t-now"></i></div>
+          <a class="verify" href="https://www.credly.com/badges/46d8c1af-23d7-48ab-9a3f-7e0f08d6c488" target="_blank" rel="noopener" aria-label="Verify Professional Agentic Architect on Credly">Verify <svg viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M2.5 7.5 L7.5 2.5 M3.5 2.5 H7.5 V6.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </li>
+        <li class="cl">
+          <a class="cl-badge" href="https://www.credly.com/badges/aee3e931-c1af-4b95-b67b-00e59c318bb5" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/badges/gail.webp" alt="" width="64" height="64" loading="lazy"></a>
+          <div class="cl-main">
+            <h3 class="cl-name">Generative AI Leader</h3>
+            <p class="cl-dates">Dec 2025 → Dec 2028 · <span class="cl-left" data-exp="2028-12-01">23 months left</span></p>
           </div>
+          <div class="track" style="--s:.6915;--e:.9915" aria-hidden="true"><i class="t-used"></i><i class="t-left"></i><i class="t-now"></i></div>
+          <a class="verify" href="https://www.credly.com/badges/aee3e931-c1af-4b95-b67b-00e59c318bb5" target="_blank" rel="noopener" aria-label="Verify Generative AI Leader on Credly">Verify <svg viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M2.5 7.5 L7.5 2.5 M3.5 2.5 H7.5 V6.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </li>
+        <li class="cl">
+          <a class="cl-badge" href="https://www.credly.com/badges/54a6915d-84f6-4f39-90ca-cfec1296be4c" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/badges/pde.webp" alt="" width="64" height="64" loading="lazy"></a>
+          <div class="cl-main">
+            <h3 class="cl-name">Professional Data Engineer</h3>
+            <p class="cl-dates">Oct 2019 → Oct 2027 · <span class="cl-left" data-exp="2027-10-25">10 months left</span></p>
+          </div>
+          <div class="track" style="--s:.0813;--e:.8812" aria-hidden="true"><i class="t-used"></i><i class="t-left"></i><i class="t-now"></i></div>
+          <a class="verify" href="https://www.credly.com/badges/54a6915d-84f6-4f39-90ca-cfec1296be4c" target="_blank" rel="noopener" aria-label="Verify Professional Data Engineer on Credly">Verify <svg viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M2.5 7.5 L7.5 2.5 M3.5 2.5 H7.5 V6.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </li>
+        <li class="cl">
+          <a class="cl-badge" href="https://www.credly.com/badges/7a51b3fd-2551-4620-8c69-cc2777316413" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/badges/pca.webp" alt="" width="64" height="64" loading="lazy"></a>
+          <div class="cl-main">
+            <h3 class="cl-name">Professional Cloud Architect</h3>
+            <p class="cl-dates">Dec 2019 → Dec 2027 · <span class="cl-left" data-exp="2027-12-19">12 months left</span></p>
+          </div>
+          <div class="track" style="--s:.0964;--e:.8962" aria-hidden="true"><i class="t-used"></i><i class="t-left"></i><i class="t-now"></i></div>
+          <a class="verify" href="https://www.credly.com/badges/7a51b3fd-2551-4620-8c69-cc2777316413" target="_blank" rel="noopener" aria-label="Verify Professional Cloud Architect on Credly">Verify <svg viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M2.5 7.5 L7.5 2.5 M3.5 2.5 H7.5 V6.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </li>
+        <li class="cl">
+          <a class="cl-badge" href="https://www.credly.com/badges/72756ff9-74a9-481d-a947-7b7b4b16361a" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/badges/adp.webp" alt="" width="64" height="64" loading="lazy"></a>
+          <div class="cl-main">
+            <h3 class="cl-name">Associate Data Practitioner</h3>
+            <p class="cl-dates">Nov 2024 → Nov 2027 · <span class="cl-left" data-exp="2027-11-28">11 months left</span></p>
+          </div>
+          <div class="track" style="--s:.5907;--e:.8905" aria-hidden="true"><i class="t-used"></i><i class="t-left"></i><i class="t-now"></i></div>
+          <a class="verify" href="https://www.credly.com/badges/72756ff9-74a9-481d-a947-7b7b4b16361a" target="_blank" rel="noopener" aria-label="Verify Associate Data Practitioner on Credly">Verify <svg viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M2.5 7.5 L7.5 2.5 M3.5 2.5 H7.5 V6.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </li>
+        <li class="cl">
+          <a class="cl-badge" href="https://www.credly.com/badges/ab34b655-e3b3-4558-93ba-61940a8838c6" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/badges/ace.webp" alt="" width="64" height="64" loading="lazy"></a>
+          <div class="cl-main">
+            <h3 class="cl-name">Associate Cloud Engineer</h3>
+            <p class="cl-dates">Dec 2019 → Dec 2027 · <span class="cl-left" data-exp="2027-12-23">12 months left</span></p>
+          </div>
+          <div class="track" style="--s:.0975;--e:.8973" aria-hidden="true"><i class="t-used"></i><i class="t-left"></i><i class="t-now"></i></div>
+          <a class="verify" href="https://www.credly.com/badges/ab34b655-e3b3-4558-93ba-61940a8838c6" target="_blank" rel="noopener" aria-label="Verify Associate Cloud Engineer on Credly">Verify <svg viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M2.5 7.5 L7.5 2.5 M3.5 2.5 H7.5 V6.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </li>
+        </ul>
       </div>
-    </section>
-  </div>
-
-  <div class="row">
-    <section class="tile tile-vendor" data-accent="#356fd6" style="--accent:var(--cobalt);--accent-bright:var(--cobalt-bright);--accent-soft:var(--cobalt-soft);--accent-line:var(--cobalt-line);--i:2;--perim:2600;flex:1 1 100%;min-width:0" aria-labelledby="g2">
-      <svg class="tile-outline" aria-hidden="true"><rect x="0.6" y="0.6" width="100%" height="100%" rx="13.5"></rect></svg>
-      <div class="tile-head">
-        <h2 class="tile-kicker" id="g2"><span class="kicker-dot" aria-hidden="true"></span>Google Cloud</h2>
-        <span class="tile-badge">6 current</span>
+      <div class="grp" style="--accent:var(--coral);--accent-bright:var(--coral-bright);--accent-soft:var(--coral-soft);--accent-line:var(--coral-line)">
+        <h2 class="grp-h"><span class="kicker-dot" aria-hidden="true"></span>Databricks<span class="grp-n">4 current · verify on Accredible</span></h2>
+        <ul class="grp-list">
+        <li class="cl is-key">
+          <a class="cl-badge" href="https://www.credential.net/49c180d8-752f-4278-a47b-628cdc7491c6" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/badges/dbx-depro.webp" alt="" width="48" height="64" loading="lazy"></a>
+          <div class="cl-main">
+            <h3 class="cl-name">Data Engineer Professional</h3>
+            <p class="cl-dates">Aug 2026 → Aug 2028 · <span class="cl-left" data-exp="2028-08-15">20 months left</span></p>
+          </div>
+          <div class="track" style="--s:.7618;--e:.9619" aria-hidden="true"><i class="t-used"></i><i class="t-left"></i><i class="t-now"></i></div>
+          <a class="verify" href="https://www.credential.net/49c180d8-752f-4278-a47b-628cdc7491c6" target="_blank" rel="noopener" aria-label="Verify Data Engineer Professional on Accredible">Verify <svg viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M2.5 7.5 L7.5 2.5 M3.5 2.5 H7.5 V6.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </li>
+        <li class="cl">
+          <a class="cl-badge" href="https://www.credential.net/fa08e73b-598f-4829-a2e5-c17cd6e7c008" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/badges/dbx-genai.webp" alt="" width="48" height="64" loading="lazy"></a>
+          <div class="cl-main">
+            <h3 class="cl-name">Generative AI Engineer Associate</h3>
+            <p class="cl-dates">Aug 2026 → Aug 2028 · <span class="cl-left" data-exp="2028-08-06">19 months left</span></p>
+          </div>
+          <div class="track" style="--s:.7594;--e:.9595" aria-hidden="true"><i class="t-used"></i><i class="t-left"></i><i class="t-now"></i></div>
+          <a class="verify" href="https://www.credential.net/fa08e73b-598f-4829-a2e5-c17cd6e7c008" target="_blank" rel="noopener" aria-label="Verify Generative AI Engineer Associate on Accredible">Verify <svg viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M2.5 7.5 L7.5 2.5 M3.5 2.5 H7.5 V6.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </li>
+        <li class="cl">
+          <a class="cl-badge" href="https://www.credential.net/2444b2c2-4266-46b3-8f59-1733592f9a62" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/badges/dbx-de.webp" alt="" width="48" height="64" loading="lazy"></a>
+          <div class="cl-main">
+            <h3 class="cl-name">Data Engineer Associate</h3>
+            <p class="cl-dates">Oct 2022 → Dec 2027 · <span class="cl-left" data-exp="2027-12-14">12 months left</span></p>
+          </div>
+          <div class="track" style="--s:.3816;--e:.8949" aria-hidden="true"><i class="t-used"></i><i class="t-left"></i><i class="t-now"></i></div>
+          <a class="verify" href="https://www.credential.net/2444b2c2-4266-46b3-8f59-1733592f9a62" target="_blank" rel="noopener" aria-label="Verify Data Engineer Associate on Accredible">Verify <svg viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M2.5 7.5 L7.5 2.5 M3.5 2.5 H7.5 V6.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </li>
+        <li class="cl">
+          <a class="cl-badge" href="https://www.credential.net/761df4c8-f060-47ff-ad08-80f3e2e2937b" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/badges/dbx-da.webp" alt="" width="48" height="64" loading="lazy"></a>
+          <div class="cl-main">
+            <h3 class="cl-name">Data Analyst Associate</h3>
+            <p class="cl-dates">Dec 2022 → Jul 2028 · <span class="cl-left" data-exp="2028-07-14">19 months left</span></p>
+          </div>
+          <div class="track" style="--s:.3991;--e:.9532" aria-hidden="true"><i class="t-used"></i><i class="t-left"></i><i class="t-now"></i></div>
+          <a class="verify" href="https://www.credential.net/761df4c8-f060-47ff-ad08-80f3e2e2937b" target="_blank" rel="noopener" aria-label="Verify Data Analyst Associate on Accredible">Verify <svg viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M2.5 7.5 L7.5 2.5 M3.5 2.5 H7.5 V6.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </li>
+        </ul>
       </div>
-      <div class="certs-grid">
-          <div class="cert">
-            <a class="cert-badge" href="https://www.credly.com/badges/54a6915d-84f6-4f39-90ca-cfec1296be4c" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/badges/pde.webp" alt="" width="64" height="64" loading="lazy"></a>
-            <div class="cert-main">
-              <h3 class="cert-name">Professional Data Engineer</h3>
-              <p class="cert-dates">Oct 2019 → Oct 2027</p>
-            </div>
-            <div class="track" style="--s:.0813;--e:.8812" aria-hidden="true"><i class="t-used"></i><i class="t-left"></i><i class="t-now"></i></div>
-            <div class="cert-foot">
-              <span class="cert-left" data-exp="2027-10-25">10 months left</span>
-              <a class="verify" href="https://www.credly.com/badges/54a6915d-84f6-4f39-90ca-cfec1296be4c" target="_blank" rel="noopener" aria-label="Verify Professional Data Engineer on Credly">Verify on Credly <svg viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M2.5 7.5 L7.5 2.5 M3.5 2.5 H7.5 V6.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-            </div>
+      <div class="grp" style="--accent:var(--sky);--accent-bright:var(--sky-bright);--accent-soft:var(--sky-soft);--accent-line:var(--sky-line)">
+        <h2 class="grp-h"><span class="kicker-dot" aria-hidden="true"></span>Microsoft<span class="grp-n">1 current · verify on Microsoft Learn</span></h2>
+        <ul class="grp-list">
+        <li class="cl">
+          <a class="cl-badge" href="https://learn.microsoft.com/en-us/users/pravingadekar/credentials/ac137f9e50841b38" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/badges/ms-assoc.webp" alt="" width="64" height="64" loading="lazy"></a>
+          <div class="cl-main">
+            <h3 class="cl-name">Azure Databricks Data Engineer Associate</h3>
+            <p class="cl-dates">Sep 2026 → Sep 2027 · <span class="cl-left" data-exp="2027-09-30">9 months left</span></p>
           </div>
-          <div class="cert">
-            <a class="cert-badge" href="https://www.credly.com/badges/7a51b3fd-2551-4620-8c69-cc2777316413" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/badges/pca.webp" alt="" width="64" height="64" loading="lazy"></a>
-            <div class="cert-main">
-              <h3 class="cert-name">Professional Cloud Architect</h3>
-              <p class="cert-dates">Dec 2019 → Dec 2027</p>
-            </div>
-            <div class="track" style="--s:.0964;--e:.8962" aria-hidden="true"><i class="t-used"></i><i class="t-left"></i><i class="t-now"></i></div>
-            <div class="cert-foot">
-              <span class="cert-left" data-exp="2027-12-19">12 months left</span>
-              <a class="verify" href="https://www.credly.com/badges/7a51b3fd-2551-4620-8c69-cc2777316413" target="_blank" rel="noopener" aria-label="Verify Professional Cloud Architect on Credly">Verify on Credly <svg viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M2.5 7.5 L7.5 2.5 M3.5 2.5 H7.5 V6.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-            </div>
-          </div>
-          <div class="cert">
-            <a class="cert-badge" href="https://www.credly.com/badges/ab34b655-e3b3-4558-93ba-61940a8838c6" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/badges/ace.webp" alt="" width="64" height="64" loading="lazy"></a>
-            <div class="cert-main">
-              <h3 class="cert-name">Associate Cloud Engineer</h3>
-              <p class="cert-dates">Dec 2019 → Dec 2027</p>
-            </div>
-            <div class="track" style="--s:.0975;--e:.8973" aria-hidden="true"><i class="t-used"></i><i class="t-left"></i><i class="t-now"></i></div>
-            <div class="cert-foot">
-              <span class="cert-left" data-exp="2027-12-23">12 months left</span>
-              <a class="verify" href="https://www.credly.com/badges/ab34b655-e3b3-4558-93ba-61940a8838c6" target="_blank" rel="noopener" aria-label="Verify Associate Cloud Engineer on Credly">Verify on Credly <svg viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M2.5 7.5 L7.5 2.5 M3.5 2.5 H7.5 V6.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-            </div>
-          </div>
-          <div class="cert">
-            <a class="cert-badge" href="https://www.credly.com/badges/72756ff9-74a9-481d-a947-7b7b4b16361a" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/badges/adp.webp" alt="" width="64" height="64" loading="lazy"></a>
-            <div class="cert-main">
-              <h3 class="cert-name">Associate Data Practitioner</h3>
-              <p class="cert-dates">Nov 2024 → Nov 2027</p>
-            </div>
-            <div class="track" style="--s:.5907;--e:.8905" aria-hidden="true"><i class="t-used"></i><i class="t-left"></i><i class="t-now"></i></div>
-            <div class="cert-foot">
-              <span class="cert-left" data-exp="2027-11-28">11 months left</span>
-              <a class="verify" href="https://www.credly.com/badges/72756ff9-74a9-481d-a947-7b7b4b16361a" target="_blank" rel="noopener" aria-label="Verify Associate Data Practitioner on Credly">Verify on Credly <svg viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M2.5 7.5 L7.5 2.5 M3.5 2.5 H7.5 V6.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-            </div>
-          </div>
-          <div class="cert">
-            <a class="cert-badge" href="https://www.credly.com/badges/aee3e931-c1af-4b95-b67b-00e59c318bb5" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/badges/gail.webp" alt="" width="64" height="64" loading="lazy"></a>
-            <div class="cert-main">
-              <h3 class="cert-name">Generative AI Leader</h3>
-              <p class="cert-dates">Dec 2025 → Dec 2028</p>
-            </div>
-            <div class="track" style="--s:.6915;--e:.9915" aria-hidden="true"><i class="t-used"></i><i class="t-left"></i><i class="t-now"></i></div>
-            <div class="cert-foot">
-              <span class="cert-left" data-exp="2028-12-01">23 months left</span>
-              <a class="verify" href="https://www.credly.com/badges/aee3e931-c1af-4b95-b67b-00e59c318bb5" target="_blank" rel="noopener" aria-label="Verify Generative AI Leader on Credly">Verify on Credly <svg viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M2.5 7.5 L7.5 2.5 M3.5 2.5 H7.5 V6.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-            </div>
-          </div>
-          <div class="cert">
-            <a class="cert-badge" href="https://www.credly.com/badges/46d8c1af-23d7-48ab-9a3f-7e0f08d6c488" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/badges/paa.webp" alt="" width="64" height="64" loading="lazy"></a>
-            <div class="cert-main">
-              <h3 class="cert-name">Professional Agentic Architect</h3>
-              <p class="cert-dates">Oct 2026 → Oct 2027</p>
-            </div>
-            <div class="track" style="--s:.7826;--e:.8826" aria-hidden="true"><i class="t-used"></i><i class="t-left"></i><i class="t-now"></i></div>
-            <div class="cert-foot">
-              <span class="cert-left" data-exp="2027-10-30">10 months left</span>
-              <a class="verify" href="https://www.credly.com/badges/46d8c1af-23d7-48ab-9a3f-7e0f08d6c488" target="_blank" rel="noopener" aria-label="Verify Professional Agentic Architect on Credly">Verify on Credly <svg viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M2.5 7.5 L7.5 2.5 M3.5 2.5 H7.5 V6.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-            </div>
-          </div>
+          <div class="track" style="--s:.7742;--e:.8743" aria-hidden="true"><i class="t-used"></i><i class="t-left"></i><i class="t-now"></i></div>
+          <a class="verify" href="https://learn.microsoft.com/en-us/users/pravingadekar/credentials/ac137f9e50841b38" target="_blank" rel="noopener" aria-label="Verify Azure Databricks Data Engineer Associate on Microsoft Learn">Verify <svg viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M2.5 7.5 L7.5 2.5 M3.5 2.5 H7.5 V6.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </li>
+        </ul>
       </div>
-    </section>
-  </div>
-
-  <div class="row">
-    <section class="tile tile-vendor" data-accent="#dc5563" style="--accent:var(--coral);--accent-bright:var(--coral-bright);--accent-soft:var(--coral-soft);--accent-line:var(--coral-line);--i:3;--perim:2600;flex:1 1 100%;min-width:0" aria-labelledby="g3">
-      <svg class="tile-outline" aria-hidden="true"><rect x="0.6" y="0.6" width="100%" height="100%" rx="13.5"></rect></svg>
-      <div class="tile-head">
-        <h2 class="tile-kicker" id="g3"><span class="kicker-dot" aria-hidden="true"></span>Databricks</h2>
-        <span class="tile-badge">4 current</span>
+      <div class="grp grp-expired">
+        <h2 class="grp-h"><span class="kicker-dot" aria-hidden="true"></span>Previously held<span class="grp-n">3 expired</span></h2>
+        <ul class="grp-list">
+        <li class="cl">
+          <a class="cl-badge" href="https://www.credly.com/badges/819dc89b-4aea-4b0b-b8e0-b3a15b5c74af" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/badges/ckad.webp" alt="" width="64" height="64" loading="lazy"></a>
+          <div class="cl-main">
+            <h3 class="cl-name">CKAD: Certified Kubernetes Application Developer</h3>
+            <p class="cl-dates">Sep 2021 → Sep 2024 · <span class="cl-left">expired</span></p>
+          </div>
+          <div class="track" style="--s:.2729;--e:.573" aria-hidden="true"><i class="t-used"></i><i class="t-left"></i><i class="t-now"></i></div>
+          <a class="verify" href="https://www.credly.com/badges/819dc89b-4aea-4b0b-b8e0-b3a15b5c74af" target="_blank" rel="noopener" aria-label="Verify CKAD: Certified Kubernetes Application Developer on Credly">Verify <svg viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M2.5 7.5 L7.5 2.5 M3.5 2.5 H7.5 V6.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </li>
+        <li class="cl">
+          <a class="cl-badge" href="https://www.credly.com/badges/c8a93870-346d-4e8e-8d0c-4bbcdac09c6c" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/badges/azde.webp" alt="" width="64" height="64" loading="lazy"></a>
+          <div class="cl-main">
+            <h3 class="cl-name">Azure Data Engineer Associate</h3>
+            <p class="cl-dates">Jan 2021 → Jan 2024 · <span class="cl-left">expired</span></p>
+          </div>
+          <div class="track" style="--s:.2053;--e:.5051" aria-hidden="true"><i class="t-used"></i><i class="t-left"></i><i class="t-now"></i></div>
+          <a class="verify" href="https://www.credly.com/badges/c8a93870-346d-4e8e-8d0c-4bbcdac09c6c" target="_blank" rel="noopener" aria-label="Verify Azure Data Engineer Associate on Credly">Verify <svg viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M2.5 7.5 L7.5 2.5 M3.5 2.5 H7.5 V6.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </li>
+        <li class="cl">
+          <a class="cl-badge" href="https://www.credly.com/badges/4ad23938-9d1e-4ad8-b558-383981a7f512" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/badges/aws.webp" alt="" width="64" height="64" loading="lazy"></a>
+          <div class="cl-main">
+            <h3 class="cl-name">AWS Solutions Architect – Associate</h3>
+            <p class="cl-dates">Mar 2019 → Mar 2022 · <span class="cl-left">expired</span></p>
+          </div>
+          <div class="track" style="--s:.0233;--e:.3233" aria-hidden="true"><i class="t-used"></i><i class="t-left"></i><i class="t-now"></i></div>
+          <a class="verify" href="https://www.credly.com/badges/4ad23938-9d1e-4ad8-b558-383981a7f512" target="_blank" rel="noopener" aria-label="Verify AWS Solutions Architect – Associate on Credly">Verify <svg viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M2.5 7.5 L7.5 2.5 M3.5 2.5 H7.5 V6.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </li>
+        </ul>
       </div>
-      <div class="certs-grid">
-          <div class="cert">
-            <a class="cert-badge" href="https://www.credential.net/2444b2c2-4266-46b3-8f59-1733592f9a62" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/badges/dbx-de.webp" alt="" width="48" height="64" loading="lazy"></a>
-            <div class="cert-main">
-              <h3 class="cert-name">Data Engineer Associate</h3>
-              <p class="cert-dates">Oct 2022 → Dec 2027</p>
-            </div>
-            <div class="track" style="--s:.3816;--e:.8949" aria-hidden="true"><i class="t-used"></i><i class="t-left"></i><i class="t-now"></i></div>
-            <div class="cert-foot">
-              <span class="cert-left" data-exp="2027-12-14">12 months left</span>
-              <a class="verify" href="https://www.credential.net/2444b2c2-4266-46b3-8f59-1733592f9a62" target="_blank" rel="noopener" aria-label="Verify Data Engineer Associate on Accredible">Verify on Accredible <svg viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M2.5 7.5 L7.5 2.5 M3.5 2.5 H7.5 V6.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-            </div>
-          </div>
-          <div class="cert">
-            <a class="cert-badge" href="https://www.credential.net/761df4c8-f060-47ff-ad08-80f3e2e2937b" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/badges/dbx-da.webp" alt="" width="48" height="64" loading="lazy"></a>
-            <div class="cert-main">
-              <h3 class="cert-name">Data Analyst Associate</h3>
-              <p class="cert-dates">Dec 2022 → Jul 2028</p>
-            </div>
-            <div class="track" style="--s:.3991;--e:.9532" aria-hidden="true"><i class="t-used"></i><i class="t-left"></i><i class="t-now"></i></div>
-            <div class="cert-foot">
-              <span class="cert-left" data-exp="2028-07-14">19 months left</span>
-              <a class="verify" href="https://www.credential.net/761df4c8-f060-47ff-ad08-80f3e2e2937b" target="_blank" rel="noopener" aria-label="Verify Data Analyst Associate on Accredible">Verify on Accredible <svg viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M2.5 7.5 L7.5 2.5 M3.5 2.5 H7.5 V6.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-            </div>
-          </div>
-          <div class="cert">
-            <a class="cert-badge" href="https://www.credential.net/fa08e73b-598f-4829-a2e5-c17cd6e7c008" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/badges/dbx-genai.webp" alt="" width="48" height="64" loading="lazy"></a>
-            <div class="cert-main">
-              <h3 class="cert-name">Generative AI Engineer Associate</h3>
-              <p class="cert-dates">Aug 2026 → Aug 2028</p>
-            </div>
-            <div class="track" style="--s:.7594;--e:.9595" aria-hidden="true"><i class="t-used"></i><i class="t-left"></i><i class="t-now"></i></div>
-            <div class="cert-foot">
-              <span class="cert-left" data-exp="2028-08-06">19 months left</span>
-              <a class="verify" href="https://www.credential.net/fa08e73b-598f-4829-a2e5-c17cd6e7c008" target="_blank" rel="noopener" aria-label="Verify Generative AI Engineer Associate on Accredible">Verify on Accredible <svg viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M2.5 7.5 L7.5 2.5 M3.5 2.5 H7.5 V6.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-            </div>
-          </div>
-          <div class="cert">
-            <a class="cert-badge" href="https://www.credential.net/49c180d8-752f-4278-a47b-628cdc7491c6" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/badges/dbx-depro.webp" alt="" width="48" height="64" loading="lazy"></a>
-            <div class="cert-main">
-              <h3 class="cert-name">Data Engineer Professional</h3>
-              <p class="cert-dates">Aug 2026 → Aug 2028</p>
-            </div>
-            <div class="track" style="--s:.7618;--e:.9619" aria-hidden="true"><i class="t-used"></i><i class="t-left"></i><i class="t-now"></i></div>
-            <div class="cert-foot">
-              <span class="cert-left" data-exp="2028-08-15">20 months left</span>
-              <a class="verify" href="https://www.credential.net/49c180d8-752f-4278-a47b-628cdc7491c6" target="_blank" rel="noopener" aria-label="Verify Data Engineer Professional on Accredible">Verify on Accredible <svg viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M2.5 7.5 L7.5 2.5 M3.5 2.5 H7.5 V6.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-            </div>
-          </div>
-      </div>
-    </section>
-  </div>
-
-  <div class="row">
-    <section class="tile tile-vendor" data-accent="#1a82c2" style="--accent:var(--sky);--accent-bright:var(--sky-bright);--accent-soft:var(--sky-soft);--accent-line:var(--sky-line);--i:4;--perim:2600;flex:1 1 100%;min-width:0" aria-labelledby="g4">
-      <svg class="tile-outline" aria-hidden="true"><rect x="0.6" y="0.6" width="100%" height="100%" rx="13.5"></rect></svg>
-      <div class="tile-head">
-        <h2 class="tile-kicker" id="g4"><span class="kicker-dot" aria-hidden="true"></span>Microsoft</h2>
-        <span class="tile-badge">1 current</span>
-      </div>
-      <div class="certs-grid">
-          <div class="cert">
-            <a class="cert-badge" href="https://learn.microsoft.com/en-us/users/pravingadekar/credentials/ac137f9e50841b38" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/badges/ms-assoc.webp" alt="" width="64" height="64" loading="lazy"></a>
-            <div class="cert-main">
-              <h3 class="cert-name">Azure Databricks Data Engineer Associate</h3>
-              <p class="cert-dates">Sep 2026 → Sep 2027</p>
-            </div>
-            <div class="track" style="--s:.7742;--e:.8743" aria-hidden="true"><i class="t-used"></i><i class="t-left"></i><i class="t-now"></i></div>
-            <div class="cert-foot">
-              <span class="cert-left" data-exp="2027-09-30">9 months left</span>
-              <a class="verify" href="https://learn.microsoft.com/en-us/users/pravingadekar/credentials/ac137f9e50841b38" target="_blank" rel="noopener" aria-label="Verify Azure Databricks Data Engineer Associate on Microsoft Learn">Verify on Microsoft Learn <svg viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M2.5 7.5 L7.5 2.5 M3.5 2.5 H7.5 V6.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-            </div>
-          </div>
-      </div>
-    </section>
-  </div>
-
-  <div class="row">
-    <section class="tile tile-vendor tile-expired" data-accent="#636a7b" style="--i:5;--perim:2600;flex:1 1 100%;min-width:0" aria-labelledby="g5">
-      <svg class="tile-outline" aria-hidden="true"><rect x="0.6" y="0.6" width="100%" height="100%" rx="13.5"></rect></svg>
-      <div class="tile-head">
-        <h2 class="tile-kicker" id="g5"><span class="kicker-dot" aria-hidden="true"></span>Expired</h2>
-        <span class="tile-badge">3 expired</span>
-      </div>
-      <div class="certs-grid">
-          <div class="cert is-expired">
-            <a class="cert-badge" href="https://www.credly.com/badges/4ad23938-9d1e-4ad8-b558-383981a7f512" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/badges/aws.webp" alt="" width="64" height="64" loading="lazy"></a>
-            <div class="cert-main">
-              <h3 class="cert-name">AWS Solutions Architect – Associate</h3>
-              <p class="cert-dates">Mar 2019 → Mar 2022</p>
-            </div>
-            <div class="track" style="--s:.0233;--e:.3233" aria-hidden="true"><i class="t-used"></i><i class="t-left"></i><i class="t-now"></i></div>
-            <div class="cert-foot">
-              <span class="cert-left">Expired Mar 2022</span>
-              <a class="verify" href="https://www.credly.com/badges/4ad23938-9d1e-4ad8-b558-383981a7f512" target="_blank" rel="noopener" aria-label="Verify AWS Solutions Architect – Associate on Credly">Verify on Credly <svg viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M2.5 7.5 L7.5 2.5 M3.5 2.5 H7.5 V6.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-            </div>
-          </div>
-          <div class="cert is-expired">
-            <a class="cert-badge" href="https://www.credly.com/badges/c8a93870-346d-4e8e-8d0c-4bbcdac09c6c" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/badges/azde.webp" alt="" width="64" height="64" loading="lazy"></a>
-            <div class="cert-main">
-              <h3 class="cert-name">Azure Data Engineer Associate</h3>
-              <p class="cert-dates">Jan 2021 → Jan 2024</p>
-            </div>
-            <div class="track" style="--s:.2053;--e:.5051" aria-hidden="true"><i class="t-used"></i><i class="t-left"></i><i class="t-now"></i></div>
-            <div class="cert-foot">
-              <span class="cert-left">Expired Jan 2024</span>
-              <a class="verify" href="https://www.credly.com/badges/c8a93870-346d-4e8e-8d0c-4bbcdac09c6c" target="_blank" rel="noopener" aria-label="Verify Azure Data Engineer Associate on Credly">Verify on Credly <svg viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M2.5 7.5 L7.5 2.5 M3.5 2.5 H7.5 V6.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-            </div>
-          </div>
-          <div class="cert is-expired">
-            <a class="cert-badge" href="https://www.credly.com/badges/819dc89b-4aea-4b0b-b8e0-b3a15b5c74af" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/badges/ckad.webp" alt="" width="64" height="64" loading="lazy"></a>
-            <div class="cert-main">
-              <h3 class="cert-name">CKAD: Certified Kubernetes Application Developer</h3>
-              <p class="cert-dates">Sep 2021 → Sep 2024</p>
-            </div>
-            <div class="track" style="--s:.2729;--e:.573" aria-hidden="true"><i class="t-used"></i><i class="t-left"></i><i class="t-now"></i></div>
-            <div class="cert-foot">
-              <span class="cert-left">Expired Sep 2024</span>
-              <a class="verify" href="https://www.credly.com/badges/819dc89b-4aea-4b0b-b8e0-b3a15b5c74af" target="_blank" rel="noopener" aria-label="Verify CKAD: Certified Kubernetes Application Developer on Credly">Verify on Credly <svg viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M2.5 7.5 L7.5 2.5 M3.5 2.5 H7.5 V6.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-            </div>
-          </div>
       </div>
     </section>
   </div>
