@@ -56,6 +56,10 @@ a{color:inherit;text-decoration:none}a:hover{color:inherit}
 @keyframes botBlink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.12)}98%{transform:scaleY(1)}}
 @keyframes halo{0%{transform:scale(1);opacity:.9}8%{transform:scale(3.4);opacity:0}100%{transform:scale(3.4);opacity:0}}
 .id-role{font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ochre);background:var(--ochre-soft);border:1px solid var(--ochre-line);padding:4px 8px;border-radius:999px}
+.identity>div:first-child{flex:1 1 520px}
+.id-sep{opacity:.55}
+.sr-sep{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (max-width:520px){.id-role{border-radius:8px;line-height:1.4}.id-sep{display:none}.id-role-2{display:block}}
 .ctl-btn{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 11px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface-hi);color:var(--ink-soft);font:500 11px/1 var(--mono);letter-spacing:.04em;cursor:pointer;transition:border-color .15s ease,color .15s ease,scale .12s ease}
 .ctl-btn:hover{border-color:var(--ink);color:var(--ink)}
 .ctl-btn:active{scale:.97}
