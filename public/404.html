@@ -5,28 +5,102 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Not found · Pravin Gadekar</title>
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#0b0f11">
+<meta name="theme-color" content="#f5f2ea">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@600&family=JetBrains+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/hub.css">
 <style>
-:root{--bg:#0b0f11;--ink:#f1ede4;--soft:#b9bcbc;--amber:#f2a93b;--amber-hi:#ffd08a;--sans:'IBM Plex Sans',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,Menlo,monospace}
-*{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:#e7e3da;-webkit-font-smoothing:antialiased}
-body{min-height:100vh;display:flex;flex-direction:column;justify-content:center;gap:24px;padding:40px clamp(20px,6vw,96px);font-family:var(--sans);
-  background-image:linear-gradient(rgba(231,227,218,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(231,227,218,.035) 1px,transparent 1px);background-size:32px 32px}
-p,h1{margin:0}
-.role{font:12px var(--mono);letter-spacing:.16em;color:var(--amber)}
-h1{font-size:clamp(40px,7vw,80px);line-height:.95;font-weight:600;letter-spacing:-.03em;color:var(--ink)}
-a{font:14px var(--mono);color:var(--amber);text-decoration:none}
-a:hover{color:var(--amber-hi)}
-a:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+.tile-404{--accent:var(--coral);--accent-bright:var(--coral-bright);--accent-soft:var(--coral-soft);--accent-line:var(--coral-line);--i:0;--perim:2600;justify-content:flex-start;gap:18px}
+.nf-title{font-size:clamp(34px,6vw,56px);font-weight:700;letter-spacing:-.035em;line-height:1}
+.nf-title span{color:var(--coral)}
+.nf-desc{font-size:15px;max-width:56ch}
+.nf-log{display:flex;flex-direction:column;gap:6px;background:#1d252b;color:#e4efe9;border-radius:10px;padding:14px 16px;font:400 12.5px/1.5 var(--mono);overflow:hidden}
+.nf-log > span{display:block;overflow-wrap:anywhere}
+.nf-k{color:#7ee0b4}.nf-x{color:#f0a8b0}.nf-d{color:#8fa39a}
+.nf-links{display:flex;flex-wrap:wrap;gap:10px}
+.nf-links .tile-secondary{min-height:40px}
+.tile-404 .tile-actions .primary-hint{font-size:13px}
 </style>
 </head>
 <body>
-<p class="role">404 · NOT FOUND</p>
-<h1>Nothing ticks here.</h1>
-<a href="/">→ pravingadekar.com</a>
+<div class="hub intro" data-intro="auto" style="min-height: 100vh">
+<div class="dots-spot" aria-hidden="true"></div>
+<div class="dots-ping" aria-hidden="true"></div>
+
+<div class="hub-wrap">
+
+<header class="identity">
+  <div style="display: flex; align-items: center; gap: 14px; min-width: 0">
+    <div class="bot-mark" aria-hidden="true">
+      <svg viewBox="0 0 44 44" fill="none">
+        <circle class="bot-halo" cx="22" cy="5.5" r="3.2"></circle>
+        <g class="bot-head">
+          <line x1="22" y1="7" x2="22" y2="12" stroke="#181c26" stroke-width="1.6" stroke-linecap="round"></line>
+          <circle class="bot-beacon" cx="22" cy="5.5" r="2.7" stroke="#181c26" stroke-width="1.2"></circle>
+          <rect x="7" y="12" width="30" height="24" rx="7" fill="#fdfcf9" stroke="#181c26" stroke-width="1.6"></rect>
+          <rect x="4" y="20" width="3" height="8" rx="1.5" fill="#c6beae" stroke="#181c26" stroke-width="1.2"></rect>
+          <rect x="37" y="20" width="3" height="8" rx="1.5" fill="#c6beae" stroke="#181c26" stroke-width="1.2"></rect>
+          <rect x="11" y="16" width="22" height="12" rx="4" fill="#181c26"></rect>
+          <g class="bot-blink">
+            <g class="bot-eyes">
+              <circle cx="17.5" cy="22" r="2.1" fill="#f5c878"></circle>
+              <circle cx="26.5" cy="22" r="2.1" fill="#f5c878"></circle>
+            </g>
+          </g>
+          <text x="22" y="33.5" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="5.5" font-weight="600" fill="#4a5162" letter-spacing="1.2">PG</text>
+        </g>
+      </svg>
+    </div>
+    <div class="id-copy" style="display: flex; flex-direction: column; gap: 3px; min-width: 0">
+      <div style="display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 10px">
+        <p style="font-size: 24px; font-weight: 700; letter-spacing: -0.025em; line-height: 1.15"><a href="/">Pravin Gadekar</a></p>
+        <span class="id-role">Google Cloud Architect</span>
+      </div>
+      <p style="font-size: 14px; line-height: 1.4; color: #4a5162; text-wrap: pretty">I build AI agents that do real work, and the data platforms they stand on.</p>
+    </div>
+  </div>
+  <div class="id-meta" style="display: flex; align-items: center; flex-wrap: wrap; gap: 10px">
+    <a class="ctl-btn" href="/">← Back to hub</a>
+  </div>
+</header>
+
+<main class="bento">
+  <div class="row">
+    <section class="tile tile-404" data-accent="#dc5563" style="flex: 1 1 100%; min-width: 0">
+      <svg class="tile-outline" aria-hidden="true"><rect x="0.6" y="0.6" width="100%" height="100%" rx="13.5"></rect></svg>
+      <div class="tile-head">
+        <span class="tile-kicker"><span class="kicker-dot" aria-hidden="true"></span>404 / Not found</span>
+        <span class="tile-badge">No route matched</span>
+      </div>
+      <h1 class="nf-title">Nothing here<span>.</span></h1>
+      <p class="tile-desc nf-desc">There’s no page at this address. Rather than guess what you meant, here are the places that do exist.</p>
+      <div class="nf-log" aria-hidden="true">
+        <span><span class="nf-k">GET</span> <span id="nf-path">/this-page</span></span>
+        <span class="nf-x">404 · no route matched · not guessing</span>
+        <span class="nf-d">-- try one of the links below</span>
+      </div>
+      <div class="tile-actions">
+        <a class="primary-hint" href="/">← Back to the hub</a>
+        <div class="nf-links">
+          <a class="tile-secondary" href="/certifications">Certifications</a>
+          <a class="tile-secondary" href="https://beagle.pravingadekar.com" target="_blank" rel="noopener">Beagle ↗</a>
+          <a class="tile-secondary" href="https://trellis.pravingadekar.com" target="_blank" rel="noopener">Trellis ↗</a>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="hub-foot">
+  <span>© 2026 Pravin Gadekar</span>
+  <span>Built without frameworks · Zero trackers</span>
+</footer>
+
+</div>
+</div>
+<script src="/hub.js"></script>
+<script>document.getElementById('nf-path').textContent = location.pathname;</script>
 </body>
 </html>
